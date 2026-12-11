@@ -1,0 +1,37 @@
+@startuml sequence_diagram
+title Diagramme de séquence - Signalement d'un joueur suspect (SCRUM-18)
+
+actor Joueur
+participant "Interface\nde jeu" as UI
+participant "Service\nSignalement" as Service
+participant "Base de\ndonnées" as DB
+participant "Service\nModération" as Moderation
+
+Joueur -> UI : sélectionne un joueur suspect
+UI -> Joueur : affiche la liste des motifs
+Joueur -> UI : choisit un motif + valide
+
+UI -> Service : envoyerSignalement(joueurCible, motif)
+activate Service
+
+Service -> Service : valider les données
+
+alt données valides et envoi réussi
+  Service -> DB : enregistrerSignalement(signalement)
+  activate DB
+  DB --> Service : OK (id signalement)
+  deactivate DB
+  Service -> Moderation : notifierNouveauSignalement(id)
+  activate Moderation
+  Moderation --> Service : accusé de réception
+  deactivate Moderation
+  Service --> UI : confirmation(success=true)
+  UI --> Joueur : affiche "Signalement enregistré"
+else échec technique (timeout / erreur réseau)
+  Service --> UI : confirmation(success=false, erreur)
+  UI --> Joueur : affiche message d'erreur clair
+end
+
+deactivate Service
+
+@enduml
