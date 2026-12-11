@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Les Moustiques - Connexion</title>
+</head>
+<body>
+  <h1>Connexion à mon compte</h1>
+  <p>Maquette liée à SCRUM-19 - Accéder à son compte Roblox (démonstration pédagogique, aucune logique serveur réelle).</p>
+
+  <form id="login-form" action="#" method="post">
+    <label for="username">Identifiant</label><br>
+    <input type="text" id="username" name="username" required minlength="3" placeholder="Identifiant Roblox"><br><br>
+
+    <label for="password">Mot de passe</label><br>
+    <input type="password" id="password" name="password" required minlength="8" placeholder="Mot de passe"><br><br>
+
+    <button type="submit">Se connecter</button>
+    <p><a href="#">Mot de passe oublié ? (voir SCRUM-39)</a></p>
+  </form>
+
+  <script>
+    document.getElementById('login-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      var username = document.getElementById('username').value.trim();
+      var password = document.getElementById('password').value;
+      if (username.length < 3 || password.length < 8) {
+        alert("Identifiant (3 caractères min) et mot de passe (8 caractères min) requis.");
+        return;
+      }
+      alert("Formulaire valide (démonstration - aucune authentification réelle).");
+    });
+  </script>
+</body>
+</html>
