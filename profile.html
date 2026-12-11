@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Les Moustiques - Mon profil</title>
+</head>
+<body>
+  <h1>Modifier mes informations de profil</h1>
+  <p>Maquette liée à SCRUM-37 - Modifier ses informations de profil (démonstration pédagogique, aucune logique serveur réelle).</p>
+
+  <form id="profile-form" action="#" method="post">
+    <label for="pseudo">Pseudo</label><br>
+    <input type="text" id="pseudo" name="pseudo" required minlength="3" placeholder="Pseudo affiché"><br><br>
+
+    <label for="email">Email</label><br>
+    <input type="email" id="email" name="email" required placeholder="email@exemple.com"><br><br>
+
+    <label for="bio">Description</label><br>
+    <textarea id="bio" name="bio" maxlength="200" placeholder="Quelques mots sur toi (200 caractères max)"></textarea><br><br>
+
+    <button type="submit">Enregistrer</button>
+  </form>
+
+  <script>
+    document.getElementById('profile-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      var pseudo = document.getElementById('pseudo').value.trim();
+      var email = document.getElementById('email').value.trim();
+      var emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (pseudo.length < 3 || !emailValid) {
+        alert("Pseudo (3 caractères min) et email valide requis.");
+        return;
+      }
+      alert("Profil valide (démonstration - aucune sauvegarde réelle).");
+    });
+  </script>
+</body>
+</html>
