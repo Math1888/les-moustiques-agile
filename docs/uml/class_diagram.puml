@@ -1,0 +1,86 @@
+@startuml class_diagram
+title Diagramme de classes - Les Moustiques (démonstration pédagogique)
+
+class Joueur {
+  - id : UUID
+  - pseudo : String
+  - email : String
+  - motDePasseHash : String
+  - bio : String
+  - dateCreation : Date
+  + creerCompte()
+  + seConnecter()
+  + reinitialiserMotDePasse()
+  + modifierProfil()
+}
+
+class Compte {
+  - id : UUID
+  - statut : StatutCompte
+  - dateDerniereConnexion : Date
+  + suspendre()
+  + reactiver()
+}
+
+enum StatutCompte {
+  ACTIF
+  SUSPENDU
+  SUPPRIME
+}
+
+class Partie {
+  - id : UUID
+  - dateDebut : DateTime
+  - dateFin : DateTime
+  - scoreEquilibrage : Float
+  + demarrer()
+  + terminer()
+  + calculerEquilibrage()
+}
+
+class Participation {
+  - id : UUID
+  - equipe : String
+  - score : Integer
+}
+
+class Signalement {
+  - id : UUID
+  - motif : MotifSignalement
+  - commentaire : String
+  - dateCreation : DateTime
+  - statut : StatutSignalement
+  + envoyer()
+  + traiter()
+}
+
+enum MotifSignalement {
+  TRICHE
+  COMPORTEMENT_TOXIQUE
+  AUTRE
+}
+
+enum StatutSignalement {
+  EN_ATTENTE
+  TRAITE
+  REJETE
+}
+
+class Evenement {
+  - id : UUID
+  - type : String
+  - horodatage : DateTime
+  - payload : String
+}
+
+Joueur "1" -- "1" Compte : possède
+Joueur "1" -- "0..*" Participation : participe
+Partie "1" -- "2..*" Participation : regroupe
+Joueur "1" -- "0..*" Signalement : emet >
+Joueur "1" -- "0..*" Signalement : concerne >
+Partie "1" -- "0..*" Evenement : genere
+Compte "1" -- "1" StatutCompte
+Signalement "1" -- "1" MotifSignalement
+Signalement "1" -- "1" StatutSignalement
+
+@enduml
